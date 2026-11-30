@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment files (never commit real secrets)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Build output
+client/dist/
+coverage/
+
+# Uploaded files (patient documents) - never commit
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Database backups
+backups/*
+!backups/.gitkeep
+
+# Logs / OS / editor
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
