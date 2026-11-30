@@ -46,6 +46,7 @@ const config = {
     user: str('DB_USER', 'root'),
     password: str('DB_PASSWORD', ''),
     database: isTest ? str('DB_NAME_TEST', 'hms_db_test') : str('DB_NAME', 'hms_db'),
+    allowPublicKeyRetrieval: bool('DB_ALLOW_PUBLIC_KEY_RETRIEVAL', true),
   },
 
   session: {

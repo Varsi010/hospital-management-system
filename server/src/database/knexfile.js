@@ -18,6 +18,9 @@ module.exports = {
     password: config.db.password,
     database: config.db.database,
     charset: 'utf8mb4',
+    // MySQL 8 default auth (caching_sha2_password) over a non-SSL connection
+    // needs the server's RSA public key. See DB_ALLOW_PUBLIC_KEY_RETRIEVAL.
+    allowPublicKeyRetrieval: config.db.allowPublicKeyRetrieval,
     // Return DATE/DATETIME as plain strings to avoid time-zone conversions.
     dateStrings: true,
     supportBigNumbers: true,

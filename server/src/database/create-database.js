@@ -12,14 +12,15 @@ async function main() {
   if (!/^[A-Za-z0-9_]+$/.test(database)) {
     throw new Error(`Invalid database name "${database}". Use letters, numbers and underscores only.`);
   }
+  // Connect to the server WITHOUT selecting a database: the database may not
+  // exist yet, and selecting it would fail with ER_BAD_DB_ERROR.
   const conn = await mysql.createConnection({
-  host,
-  port,
-  user,
-  password,
-  database,
-  allowPublicKeyRetrieval: true,
-});
+    host,
+    port,
+    user,
+    password,
+    allowPublicKeyRetrieval: config.db.allowPublicKeyRetrieval,
+  });
   try {
     await conn.query(
       `CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
