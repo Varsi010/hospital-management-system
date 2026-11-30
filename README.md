@@ -150,3 +150,4 @@ Please report any error message (terminal output or the browser console) so it c
 - Uploads are limited to PDF/JPG/PNG and `MAX_UPLOAD_MB`, stored outside public folders and served only to authorised users.
 - Important actions are recorded in the audit log (clinical content is not copied into the log).
 - Backups: see [docs/backup-restore.md](docs/backup-restore.md).
+# hospital-management-system
