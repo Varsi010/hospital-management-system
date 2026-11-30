@@ -55,6 +55,8 @@ copy client\.env.example client\.env     # optional, defaults are fine
 Edit `server\.env`:
 
 - `DB_USER`, `DB_PASSWORD`, `DB_NAME`: must match step 2.
+- `DB_PORT`: the port MySQL listens on. The default is `3306`, but some installs use another port (for example
+  `3307`). Check the `port=` line in `C:\ProgramData\MySQL\MySQL Server 8.0\my.ini` if you are unsure.
 - `ADMIN_USERNAME` / `ADMIN_PASSWORD`: the initial administrator. If you leave `ADMIN_PASSWORD` empty, a random
   temporary password is generated and **printed once** during seeding.
 - `SEED_DEMO_DATA=true` loads fictional demo data. `SEED_DEMO_PASSWORD` sets the password for the demo role accounts
@@ -110,7 +112,8 @@ npm start               # open http://localhost:5000
 
 ## 5. Verification checklist (first run on the test laptop)
 
-The code was written on a machine where nothing could be installed or run, so please verify:
+On the developer's machine, MySQL setup (`npm run db:setup`), the API start-up and the health check have been
+confirmed working. The automated tests and the web screens still need checking, so please verify:
 
 1. `npm run db:setup` completes and prints the admin and demo credentials.
 2. `http://localhost:5000/api/health` returns `"database": "up"`.
@@ -132,7 +135,10 @@ Please report any error message (terminal output or the browser console) so it c
 | Symptom | Fix |
 |---|---|
 | `ER_ACCESS_DENIED_ERROR` | Wrong `DB_USER`/`DB_PASSWORD` in `server\.env`, or the user lacks privileges (step 2). |
-| `ECONNREFUSED 127.0.0.1:3306` | MySQL service not running. Start it from *Services*, or check `DB_PORT`. |
+| `ECONNREFUSED 127.0.0.1:3306` | MySQL service not running (start it from *Services*), or MySQL uses a different port: set `DB_PORT` to match `my.ini`. |
+| API exits with "Could not use MySQL" | Intended: the API will not run without MySQL. Fix the reason it prints, then start it again. |
+| `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED` | Keep `DB_ALLOW_PUBLIC_KEY_RETRIEVAL=true` in `server\.env` (needed for MySQL 8's default login method). |
+| Forgot the MySQL root password | In an **Administrator** PowerShell, from the project folder: `powershell -ExecutionPolicy Bypass -File scripts\reset-mysql-access.ps1`. It creates the app's MySQL user from `server\.env` and sets a new root password. |
 | `ER_BAD_DB_ERROR` | Run `npm run db:setup` (or `npm run db:create` in `server`). |
 | Port 5000 or 5173 in use | Change `PORT` in `server\.env` and `VITE_API_PROXY_TARGET`/`VITE_PORT` in `client\.env`. Also update `CLIENT_ORIGIN`. |
 | Signed out unexpectedly | Sessions expire after `SESSION_IDLE_MINUTES` of inactivity or `SESSION_ABSOLUTE_HOURS`. |
